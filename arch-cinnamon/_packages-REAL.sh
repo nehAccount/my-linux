@@ -132,6 +132,7 @@ appPackagesYay=(
 	proton-ge-custom
 	codewhale-bin
 	mailspring-bin
+	claude-code
 );
 flatpakPackages=(
   com.viber.Viber
