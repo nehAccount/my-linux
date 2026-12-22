@@ -63,6 +63,7 @@ generalPackages=(
 	zsh-autosuggestions
 	zsh-syntax-highlighting
 	zsh-autocomplete
+	fzf
 	gnome-themes-extra
 	sassc
 	xdg-desktop-portal-gtk

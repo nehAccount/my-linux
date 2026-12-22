@@ -32,6 +32,16 @@ setopt HIST_FIND_NO_DUPS
 ZSH_CACHE_DIR=$HOME/.cache/zsh
 #################################################################
 
+# HISTORY SEARCH: ↑/↓ list only the commands that start with what is typed
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search   '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search '^[OB' down-line-or-beginning-search
+
+# FZF: Ctrl+R searches the history, Ctrl+T files, Alt+C folders
+command -v fzf > /dev/null && source <(fzf --zsh)
+
 # plugins
 source $PLUGINS/zsh-autosuggestions/zsh-autosuggestions.zsh
 source $PLUGINS/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
@@ -55,7 +65,11 @@ alias l='ls -lah --color=auto --group-directories-first'
 alias ll='ls -lh --color=auto --group-directories-first'
 alias la='ls -lAh --color=auto --group-directories-first'
 alias conf='zeditor ~/.config'
-
+alias codex-free='CODEX_HOME="$HOME/.codex-free" codex'
+alias kde-wal='cd ~/PhpstormProjects/my-linux/kde && sh kde-wal.sh'
+# DEEPSEEK
+alias codex-deepseek='CODEX_HOME="$HOME/.codex-deepseek" codex'
+alias deepseek='codewhale --verbosity concise'
 # enable delete key
 bindkey "^[[3~" delete-char
 
@@ -68,6 +82,11 @@ eval "$(starship init zsh)"
 # [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/nermin/.lmstudio/bin"
+# export PATH="$PATH:/home/nermin/.lmstudio/bin"
 # End of LM Studio CLI section
 
+# ssh-agent shared socket (Codewhale + shell)
+export SSH_AUTH_SOCK="${SSH_AUTH_SOCK:-/home/nermin/.codewhale-agent/agent.sock}"
+if [ ! -S "$SSH_AUTH_SOCK" ]; then
+  ${commands[ssh-agent]:-ssh-agent} -a "$SSH_AUTH_SOCK" >/dev/null 2>&1
+fi
