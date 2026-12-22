@@ -95,6 +95,7 @@ generalPackages=(
 	gvfs-mtp
 	mtpfs
 	libmtp
+	exfatprogs # exFAT file system for USB sticks
 	);
 
 # removed:  mint-themes
