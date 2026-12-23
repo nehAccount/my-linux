@@ -96,6 +96,7 @@ generalPackages=(
 	mtpfs
 	libmtp
 	exfatprogs # exFAT file system for USB sticks
+	github-cli
 	);
 
 # removed:  mint-themes
