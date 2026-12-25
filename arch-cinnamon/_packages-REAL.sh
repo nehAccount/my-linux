@@ -152,4 +152,6 @@ flatpakPackages=(
   org.gnome.Rhythmbox3
   # IPTV
   io.github.falldaemon.engplayer
+  # password manager
+  com.bitwarden.desktop
 );
