@@ -1,0 +1,142 @@
+# ─────────────────────────────────────────────────────────────
+#  CODE — prompt kao potpis funkcije, sve u jednom redu
+#
+#  ..::my-linux::kde<main>( ↑1 ~2 ) =>             // 8s node 26.15 00:23
+#  ~::Public() throw 127 =>                        // 00:23
+#
+#  <grana>   ( git izmjene )   throw = greška   async = pozadinski poslovi
+#  Bez Nerd Font ikona. Boje: samo ANSI boje terminala (pywal).
+# ─────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+palette = "code"
+continuation_prompt = "[  .. ](muted)"
+
+format = '$jobs$username$hostname$directory([<](type)$git_branch$git_commit[>](type))[\(](call)$git_state$git_status[\)](call) $status$character'
+right_format = '[// ](muted)$cmd_duration$python$nodejs$rust$golang$java$php$docker_context$time'
+
+[palettes.code]
+light = "bright-white"  # 15 glavni tekst
+muted = "bright-black"  # 8  sporedni tekst, "komentar" desno
+type  = "bright-blue"   # 12 < >
+call  = "bright-cyan"   # 14 ( ) i =>
+ink   = "black"         # 0  tekst na svijetloj pozadini
+
+[character]
+format = "$symbol "
+success_symbol = "[=>](call)"
+error_symbol = "[=>](light)"
+vimcmd_symbol = "[<=](call)"
+
+# ── Putanja kao namespace: ~/a/b/c -> ..::b::c ───────────────
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = "light"
+read_only = " const"
+read_only_style = "muted"
+truncation_length = 0
+truncate_to_repo = false
+substitutions = [
+  { from = '^~?/.+/([^/]+/[^/]+)$', to = '../$1', regex = true },
+  { from = '/', to = '::' },
+]
+
+# ── Git ──────────────────────────────────────────────────────
+[git_branch]
+format = "[$branch]($style)"
+style = "light"
+only_attached = true
+truncation_length = 40
+truncation_symbol = "…"
+
+[git_commit]
+format = "[$hash$tag]($style)"
+style = "light"
+only_detached = true
+
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style) "
+style = "underline light"
+
+[git_status]
+format = "([$ahead_behind$conflicted$staged$modified$renamed$deleted$untracked$stashed ]($style))"
+style = "muted"
+ahead = " ↑$count"
+behind = " ↓$count"
+diverged = " ↑$ahead_count ↓$behind_count"
+conflicted = " !$count"
+staged = " +$count"
+modified = " ~$count"
+renamed = " »$count"
+deleted = " -$count"
+untracked = " ?$count"
+stashed = " ≡$count"
+
+# ── Ključne riječi ───────────────────────────────────────────
+[status]
+disabled = false
+format = "[throw $status]($style) "
+style = "fg:ink bg:light"
+
+[jobs]
+format = "[async $number]($style) "
+number_threshold = 1
+style = "muted"
+
+# Samo preko SSH-a (ili kao root)
+[username]
+format = "[$user]($style) "
+style_user = "light"
+style_root = "underline light"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style) "
+style = "light"
+
+# ── Komentar desno ───────────────────────────────────────────
+[cmd_duration]
+format = "[$duration]($style) "
+min_time = 2000
+style = "light"
+
+[python]
+format = '[py $version( \($virtualenv\))]($style) '
+version_format = "$major.$minor"
+style = "muted"
+
+[nodejs]
+format = "[node $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[rust]
+format = "[rust $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[golang]
+format = "[go $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[java]
+format = "[java $version]($style) "
+version_format = "$major"
+style = "muted"
+
+[php]
+format = "[php $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[docker_context]
+format = "[docker $context]($style) "
+style = "muted"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+time_format = "%H:%M"
+style = "muted"

@@ -1,0 +1,107 @@
+# ─────────────────────────────────────────────────────────────
+#  LUNA — lijevo samo mjesec, sve ostalo tiho uz desnu ivicu
+#
+#  (pun mjesec)  _              8s · main ↑1 ~2 · my-linux/kde · 00:27
+#  (mlad mjesec) 127  _                                    ~ · 00:27
+#
+#  Pun mjesec = u redu, mlad mjesec + kod = greška, polumjesec = vim mod
+#  Boje: samo ANSI boje terminala (pywal), uloge su u [palettes.luna]
+# ─────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "luna"
+continuation_prompt = "[·  ](muted)"
+
+format = "$character$status$jobs"
+right_format = "$cmd_duration$python$git_state$git_branch$git_commit$git_status$username$hostname$directory$time"
+
+[palettes.luna]
+moon  = "bright-cyan"   # 14 mjesec
+dot   = "bright-blue"   # 12 tačke između podataka
+light = "bright-white"  # 15 glavni tekst
+muted = "bright-black"  # 8  sporedni tekst
+
+# ── Lijevo ───────────────────────────────────────────────────
+[character]
+format = "$symbol  "
+success_symbol = "[\U000F0F62](moon)"
+error_symbol = "[\U000F0F64](light)"
+vimcmd_symbol = "[\U000F0F61](moon)"
+
+[status]
+disabled = false
+format = "[$status]($style)  "
+style = "light"
+
+[jobs]
+format = "[+$number]($style)  "
+number_threshold = 1
+style = "muted"
+
+# ── Desno: što je stalnije, to je bliže ivici ────────────────
+[cmd_duration]
+format = "[$duration]($style)[ · ](dot)"
+min_time = 2000
+style = "light"
+
+# Samo ime aktivnog virtualenv-a, bez verzije
+[python]
+format = '(\([$virtualenv]($style)\)[ · ](dot))'
+style = "muted"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style)[ · ](dot)"
+style = "underline light"
+
+[git_branch]
+format = "[$branch]($style)"
+style = "muted"
+only_attached = true
+truncation_length = 28
+truncation_symbol = "…"
+
+[git_commit]
+format = "[$hash$tag]($style)"
+style = "muted"
+only_detached = true
+
+[git_status]
+format = "([$ahead_behind$conflicted$staged$modified$renamed$deleted$untracked$stashed]($style))[ · ](dot)"
+style = "light"
+ahead = " ↑$count"
+behind = " ↓$count"
+diverged = " ↑$ahead_count ↓$behind_count"
+conflicted = " !$count"
+staged = " +$count"
+modified = " ~$count"
+renamed = " »$count"
+deleted = " -$count"
+untracked = " ?$count"
+stashed = " ≡$count"
+
+# Samo preko SSH-a (ili kao root)
+[username]
+format = "[$user]($style)[ · ](dot)"
+style_user = "muted"
+style_root = "underline light"
+
+[hostname]
+ssh_only = true
+format = "[$hostname]($style)[ · ](dot)"
+style = "muted"
+
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)[ · ](dot)"
+style = "light"
+read_only = " \uF023"
+read_only_style = "muted"
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = "…/"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+time_format = "%H:%M"
+style = "muted"

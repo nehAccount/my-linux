@@ -1,0 +1,152 @@
+# ─────────────────────────────────────────────────────────────
+#  PRISM — kose trake u bojama wallpapera
+#
+#  ◢◤◢◤◢◤◢ ~/projekti/api ◤◢ main ↑1 ~2 ◤◢◤◢◤◢◤
+#  ❯ _                              8s  (node) 26.15 ◢ 00:35 ◤
+#
+#  Greška: ispred strelice se pojavi  x 127
+#  Kosine su Nerd Font znakovi: \uE0BA = ◢   \uE0BC = ◤
+#  Boje: samo ANSI boje terminala (pywal), uloge su u [palettes.prism]
+# ─────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "prism"
+continuation_prompt = "[╱ ](c3)"
+
+format = """
+[\uE0BA\uE0BC](c1)[\uE0BA\uE0BC](c2)[\uE0BA\uE0BC](c3)\
+[\uE0BA](light)$directory[\uE0BC](light)\
+([\uE0BA](muted)$git_branch$git_commit$git_state$git_status[ ](bg:muted)[\uE0BC](muted))\
+[\uE0BA\uE0BC](c3)[\uE0BA\uE0BC](c2)[\uE0BA\uE0BC](c1)
+$status$character"""
+
+right_format = "$cmd_duration$jobs$python$nodejs$rust$golang$java$php$docker_context$username$hostname$time"
+
+[palettes.prism]
+c1    = "bright-red"     # 9  najdalja traka
+c2    = "bright-blue"    # 12 srednja traka
+c3    = "bright-cyan"    # 14 najbliža traka i ikone
+light = "bright-white"   # 15 segment putanje, glavni tekst
+muted = "bright-black"   # 8  segment gita, sporedni tekst
+ink   = "black"          # 0  tekst na segmentima
+
+[character]
+format = "$symbol "
+success_symbol = "[❯](c3)"
+error_symbol = "[❯](light)"
+vimcmd_symbol = "[❮](c3)"
+
+# Kod greške stoji ispred strelice
+[status]
+disabled = false
+format = "[\uF00D $status]($style) "
+style = "light"
+
+[directory]
+format = "[ $path ]($style)([$read_only ]($read_only_style))"
+style = "fg:ink bg:light"
+read_only = "\uF023"
+read_only_style = "fg:ink bg:light"
+truncation_length = 3
+truncate_to_repo = false
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[ \uE0A0 $branch]($style)"
+style = "fg:ink bg:muted"
+only_attached = true
+truncation_length = 32
+truncation_symbol = "…"
+
+[git_commit]
+format = "[ \uE0A0 $hash$tag]($style)"
+style = "fg:ink bg:muted"
+only_detached = true
+
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style)"
+style = "underline fg:ink bg:muted"
+
+[git_status]
+format = "([$ahead_behind$conflicted$staged$modified$renamed$deleted$untracked$stashed]($style))"
+style = "fg:ink bg:muted"
+ahead = " ↑$count"
+behind = " ↓$count"
+diverged = " ↑$ahead_count ↓$behind_count"
+conflicted = " !$count"
+staged = " +$count"
+modified = " ~$count"
+renamed = " »$count"
+deleted = " -$count"
+untracked = " ?$count"
+stashed = " ≡$count"
+
+# ── Desno, u redu za unos ────────────────────────────────────
+[cmd_duration]
+format = "[\uF252 ](c3)[$duration]($style)  "
+min_time = 2000
+style = "light"
+
+[jobs]
+format = "[\uF013 ](c3)[$number]($style)  "
+number_threshold = 1
+style = "muted"
+
+[python]
+format = '[$symbol](c3)[$version( \($virtualenv\))]($style)  '
+symbol = "\uE73C "
+version_format = "$major.$minor"
+style = "muted"
+
+[nodejs]
+format = "[$symbol](c3)[$version]($style)  "
+symbol = "\uE718 "
+version_format = "$major.$minor"
+style = "muted"
+
+[rust]
+format = "[$symbol](c3)[$version]($style)  "
+symbol = "\uE7A8 "
+version_format = "$major.$minor"
+style = "muted"
+
+[golang]
+format = "[$symbol](c3)[$version]($style)  "
+symbol = "\uE627 "
+version_format = "$major.$minor"
+style = "muted"
+
+[java]
+format = "[$symbol](c3)[$version]($style)  "
+symbol = "\uE738 "
+version_format = "$major"
+style = "muted"
+
+[php]
+format = "[$symbol](c3)[$version]($style)  "
+symbol = "\uE73D "
+version_format = "$major.$minor"
+style = "muted"
+
+[docker_context]
+format = "[$symbol](c3)[$context]($style)  "
+symbol = "\uF308 "
+style = "muted"
+
+# Samo preko SSH-a (ili kao root)
+[username]
+format = "[$user]($style)"
+style_user = "light"
+style_root = "underline light"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)  "
+style = "light"
+
+[time]
+disabled = false
+format = "[\uE0BA](muted)[ $time ]($style)[\uE0BC](muted)"
+time_format = "%H:%M"
+style = "fg:ink bg:muted"

@@ -1,0 +1,167 @@
+# ─────────────────────────────────────────────────────────────
+#  AURORA — plutajuća "ostrva" + gradijent strelice
+#  Red 1:  (arch) (putanja) (git)  ┈┈┈┈  greška · jezici · trajanje · sat
+#  Red 2:  ❯❯❯
+#  Ikone su \u escape kodovi (Nerd Font), pa ih editor ne može pokvariti.
+#  Boje dolaze iz wallpapera (pywal); uloge su u [palettes.aurora]
+# ─────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "aurora"
+continuation_prompt = "[┈┈❯ ](muted)"
+
+# Git ostrvo je u (...) pa potpuno nestaje izvan repozitorija
+format = """
+[\uE0B6](light)[\U000F08C7 ](fg:ink bg:light)[\uE0B4](light) \
+[\uE0B6](dir)$directory[\uE0B4](dir)\
+( [\uE0B6](git)$git_branch$git_commit$git_state$git_status[\uE0B4](git)) \
+$fill\
+$status\
+$python$nodejs$rust$golang$java$php$docker_context\
+$jobs\
+$cmd_duration\
+$username$hostname\
+$time
+$character"""
+
+[palettes.aurora]
+# Samo ANSI boje terminala -> pywal ih mijenja zajedno sa wallpaperom.
+# 1-6 su akcenti iz slike; za tekst na pozadini terminala koristi samo 7 i 8.
+ink     = "black"         # 0  tekst na svijetlom/akcentnom ostrvu
+light   = "bright-white"  # 15 glavni tekst
+muted   = "bright-black"  # 8  sporedni tekst
+dir     = "bright-red"    # 9  ostrvo putanje
+git     = "bright-cyan"   # 14 ostrvo gita
+line    = "bright-blue"   # 12 linija i prva strelica
+
+[fill]
+symbol = "┈"
+style = "line"
+
+[character]
+success_symbol = "[❯](line)[❯](git)[❯](light)"
+error_symbol = "[\uF00D](light)[❯❯](muted)"
+vimcmd_symbol = "[❮](light)[❮](git)[❮](line)"
+
+# ── Lijeva strana ────────────────────────────────────────────
+[directory]
+format = "[\uF07C ](fg:light bg:dir)[$path]($style)[$read_only]($read_only_style)"
+repo_root_format = "[\uF07C ](fg:light bg:dir)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)"
+style = "fg:light bg:dir"
+before_repo_root_style = "fg:light bg:dir"
+repo_root_style = "underline fg:light bg:dir"
+read_only = " \uF023"
+read_only_style = "fg:light bg:dir"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[$symbol$branch]($style)"
+symbol = "\uE0A0 "
+style = "fg:ink bg:git"
+truncation_length = 32
+truncation_symbol = "…"
+
+[git_commit]
+format = "[ $hash$tag]($style)"
+style = "fg:ink bg:git"
+
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style)"
+style = "fg:ink bg:git"
+
+[git_status]
+format = "([ $ahead_behind](fg:ink bg:git))([ $conflicted](fg:ink bg:git))([ $staged](fg:ink bg:git))([ $modified$renamed$deleted](fg:ink bg:git))([ $untracked](fg:ink bg:git))([ $stashed](fg:ink bg:git))"
+ahead = "↑$count"
+behind = "↓$count"
+diverged = "↑$ahead_count↓$behind_count"
+conflicted = "\uF071 $count"
+staged = "+$count"
+modified = "~$count"
+renamed = "»$count"
+deleted = "-$count"
+untracked = "?$count"
+stashed = "≡$count"
+
+# ── Desna strana ─────────────────────────────────────────────
+[status]
+disabled = false
+format = " [\uE0B6](light)[$symbol$status( $common_meaning)( $signal_name)]($style)[\uE0B4](light)"
+symbol = "\uF00D "
+not_executable_symbol = "\uF00D "
+not_found_symbol = "\uF00D "
+sigint_symbol = "\uF00D "
+signal_symbol = "\uF00D "
+map_symbol = true
+style = "fg:ink bg:light"
+
+[python]
+format = " [$symbol$version( \\($virtualenv\\))]($style)"
+symbol = "\uE73C "
+version_format = "$major.$minor"
+style = "muted"
+
+[nodejs]
+format = " [$symbol$version]($style)"
+symbol = "\uE718 "
+version_format = "$major.$minor"
+style = "muted"
+
+[rust]
+format = " [$symbol$version]($style)"
+symbol = "\uE7A8 "
+version_format = "$major.$minor"
+style = "muted"
+
+[golang]
+format = " [$symbol$version]($style)"
+symbol = "\uE627 "
+version_format = "$major.$minor"
+style = "muted"
+
+[java]
+format = " [$symbol$version]($style)"
+symbol = "\uE738 "
+version_format = "$major"
+style = "muted"
+
+[php]
+format = " [$symbol$version]($style)"
+symbol = "\uE73D "
+version_format = "$major.$minor"
+style = "muted"
+
+[docker_context]
+format = " [$symbol$context]($style)"
+symbol = "\uF308 "
+style = "muted"
+
+[jobs]
+format = " [$symbol$number]($style)"
+symbol = "\uF013 "
+number_threshold = 1
+style = "muted"
+
+[cmd_duration]
+format = " [\uF252 $duration]($style)"
+min_time = 2000
+style = "light"
+
+# Korisnik i host se vide samo preko SSH-a (ili kao root)
+[username]
+format = " [$user]($style)"
+style_user = "light"
+style_root = "underline light"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)"
+style = "light"
+
+[time]
+disabled = false
+format = " [\uF017 $time]($style)"
+time_format = "%H:%M"
+style = "muted"

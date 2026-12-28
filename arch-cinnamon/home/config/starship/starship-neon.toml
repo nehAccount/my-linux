@@ -1,0 +1,160 @@
+# ─────────────────────────────────────────────────────────────
+#  NEON — zaobljeni okvir čija linija prelazi kroz boje wallpapera
+#
+#  ╭─ (dir) ~/projekti/api ─ (git) main ↑1 ~2 ─────gradijent─────╮
+#  ╰─❯ _                              8s  (node) 26.15  00:35 ─╯
+#
+#  Boje: samo ANSI boje terminala (pywal). Linija ide svijetlo -> tamno -> svijetlo,
+#  preko g7..g1 u [palettes.neon].
+# ─────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "neon"
+continuation_prompt = "[│  ](g6)"
+
+# Krajevi linije su segmenti po bojama; rasteže se samo tamna sredina ($fill).
+# Razmak iza ╮ poravnava ga sa ╯ (zsh desno ostavlja jednu kolonu).
+format = """
+[╭─ ](g7)$directory( [─](g6) $git_branch$git_commit$git_state$git_status) \
+[───](g6)[───](g5)[───](g4)[───](g3)$fill[───](g3)[───](g4)[───](g5)[───](g6)[──╮](g7) 
+[╰─](g7)$character"""
+
+right_format = "$status$cmd_duration$jobs$python$nodejs$rust$golang$java$php$docker_context$username$hostname$time[ ─╯](g7)"
+
+[palettes.neon]
+g1    = "bright-red"      # 9
+g3    = "bright-yellow"   # 11
+g4    = "bright-blue"     # 12
+g5    = "bright-purple"   # 13 (starship ne zna za "magenta")
+g6    = "bright-cyan"     # 14
+g7    = "bright-white"    # 15
+light = "bright-white"    # 15 glavni tekst
+muted = "bright-black"    # 8  sporedni tekst
+ink   = "black"           # 0  tekst na svijetloj pozadini
+
+[fill]
+symbol = "─"
+style = "g1"
+
+[character]
+format = "$symbol "
+success_symbol = "[❯](light)"
+error_symbol = "[\uF00D](light)"
+vimcmd_symbol = "[❮](light)"
+
+[directory]
+format = "[\uF07C  ](g6)[$path]($style)[$read_only]($read_only_style)"
+repo_root_format = "[\uF07C  ](g6)[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style)"
+style = "light"
+before_repo_root_style = "muted"
+repo_root_style = "light"
+read_only = " \uF023"
+read_only_style = "muted"
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[\uE0A0 ](g6)[$branch]($style)"
+style = "light"
+only_attached = true
+truncation_length = 32
+truncation_symbol = "…"
+
+[git_commit]
+format = "[\uE0A0 ](g6)[$hash$tag]($style)"
+style = "light"
+only_detached = true
+
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style)"
+style = "underline light"
+
+[git_status]
+format = "([$ahead_behind$conflicted$staged$modified$renamed$deleted$untracked$stashed]($style))"
+style = "muted"
+ahead = " ↑$count"
+behind = " ↓$count"
+diverged = " ↑$ahead_count ↓$behind_count"
+conflicted = " !$count"
+staged = " +$count"
+modified = " ~$count"
+renamed = " »$count"
+deleted = " -$count"
+untracked = " ?$count"
+stashed = " ≡$count"
+
+# ── Desno, u redu za unos ────────────────────────────────────
+[status]
+disabled = false
+format = "[\uE0B6](light)[$status( $common_meaning)( $signal_name)]($style)[\uE0B4](light)  "
+style = "fg:ink bg:light"
+
+[cmd_duration]
+format = "[\uF252 ](g6)[$duration]($style)  "
+min_time = 2000
+style = "light"
+
+[jobs]
+format = "[\uF013 ](g6)[$number]($style)  "
+number_threshold = 1
+style = "muted"
+
+[python]
+format = '[$symbol](g6)[$version( \($virtualenv\))]($style)  '
+symbol = "\uE73C "
+version_format = "$major.$minor"
+style = "muted"
+
+[nodejs]
+format = "[$symbol](g6)[$version]($style)  "
+symbol = "\uE718 "
+version_format = "$major.$minor"
+style = "muted"
+
+[rust]
+format = "[$symbol](g6)[$version]($style)  "
+symbol = "\uE7A8 "
+version_format = "$major.$minor"
+style = "muted"
+
+[golang]
+format = "[$symbol](g6)[$version]($style)  "
+symbol = "\uE627 "
+version_format = "$major.$minor"
+style = "muted"
+
+[java]
+format = "[$symbol](g6)[$version]($style)  "
+symbol = "\uE738 "
+version_format = "$major"
+style = "muted"
+
+[php]
+format = "[$symbol](g6)[$version]($style)  "
+symbol = "\uE73D "
+version_format = "$major.$minor"
+style = "muted"
+
+[docker_context]
+format = "[$symbol](g6)[$context]($style)  "
+symbol = "\uF308 "
+style = "muted"
+
+# Samo preko SSH-a (ili kao root)
+[username]
+format = "[$user]($style)"
+style_user = "light"
+style_root = "underline light"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style)  "
+style = "light"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+time_format = "%H:%M"
+style = "muted"

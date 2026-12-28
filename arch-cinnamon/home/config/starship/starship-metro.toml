@@ -1,0 +1,154 @@
+# ─────────────────────────────────────────────────────────────
+#  METRO — putanja kao linija metroa
+#
+#  ┏━ ○ ~ ━━ ○ projekti ━━ ◉ api        ○ stanica   ◉ ovdje si
+#  ┣━ ◆ main  ↑1 ~2                     presjedanje: samo u git repou
+#  ┗━━▶                                 desno: greška · trajanje · jezik · sat
+#
+#  Boje: samo ANSI boje terminala (pywal), uloge su u [palettes.metro]
+# ─────────────────────────────────────────────────────────────
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+palette = "metro"
+continuation_prompt = "[┃   ](rail)"
+
+format = """
+[┏━ ](rail)$directory
+([┣━ ](rail)$git_branch$git_commit$git_state$git_status
+)\
+$character"""
+
+right_format = "$status$cmd_duration$jobs$python$nodejs$rust$golang$java$php$docker_context$username$hostname$time"
+
+[palettes.metro]
+rail  = "bright-cyan"   # 14 šine
+light = "bright-white"  # 15 glavni tekst
+muted = "bright-black"  # 8  sporedni tekst
+ink   = "black"         # 0  tekst na svijetloj pozadini
+
+[character]
+format = "$symbol "
+success_symbol = "[┗━━▶](rail)"
+error_symbol = "[┗━━](rail)[\uF00D](light)"
+vimcmd_symbol = "[┗━━◀](rail)"
+
+# ── Linija: folderi postaju stanice ──────────────────────────
+[directory]
+format = "[$path]($style)[$read_only]($read_only_style)"
+style = "light"
+read_only = " \uF023"
+read_only_style = "muted"
+truncation_length = 0
+truncate_to_repo = false
+# Redoslijed je bitan: skrati -> zadnja stanica -> ostale -> početak linije
+substitutions = [
+  { from = '^(~?)/.+/([^/]+/[^/]+/[^/]+)$', to = '$1/…/$2', regex = true },
+  { from = '/([^/]+)$', to = ' ━━ ◉ $1', regex = true },
+  # starship mijenja samo prvi pogodak, zato tri puta
+  { from = '([^/])/', to = '$1 ━━ ○ ', regex = true },
+  { from = '([^/])/', to = '$1 ━━ ○ ', regex = true },
+  { from = '([^/])/', to = '$1 ━━ ○ ', regex = true },
+  { from = '^/([^/])', to = '○ / ━━ ○ $1', regex = true },
+  { from = '^ ━━', to = '○ / ━━', regex = true },
+  { from = '^/$', to = '◉ /', regex = true },
+  { from = '^~$', to = '◉ ~', regex = true },
+  { from = '^~ ', to = '○ ~ ', regex = true },
+]
+
+# ── Presjedanje: git ─────────────────────────────────────────
+[git_branch]
+format = "[◆ ](rail)[$branch]($style)"
+style = "light"
+truncation_length = 40
+truncation_symbol = "…"
+
+[git_commit]
+format = "[ $hash$tag]($style)"
+style = "muted"
+
+[git_state]
+format = "[ $state( $progress_current/$progress_total)]($style)"
+style = "underline light"
+
+[git_status]
+format = "( [$ahead_behind$conflicted$staged$modified$renamed$deleted$untracked$stashed]($style))"
+style = "muted"
+ahead = " ↑$count"
+behind = " ↓$count"
+diverged = " ↑$ahead_count ↓$behind_count"
+conflicted = " !$count"
+staged = " +$count"
+modified = " ~$count"
+renamed = " »$count"
+deleted = " -$count"
+untracked = " ?$count"
+stashed = " ≡$count"
+
+# ── Desno, u redu za unos ────────────────────────────────────
+[status]
+disabled = false
+format = "[ $status( $common_meaning)( $signal_name) ]($style) "
+map_symbol = false
+style = "fg:ink bg:light"
+
+[cmd_duration]
+format = "[\uF252 $duration]($style) "
+min_time = 2000
+style = "light"
+
+[jobs]
+format = "[\uF013 $number]($style) "
+number_threshold = 1
+style = "muted"
+
+[python]
+format = "[py $version( \\($virtualenv\\))]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[nodejs]
+format = "[node $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[rust]
+format = "[rust $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[golang]
+format = "[go $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[java]
+format = "[java $version]($style) "
+version_format = "$major"
+style = "muted"
+
+[php]
+format = "[php $version]($style) "
+version_format = "$major.$minor"
+style = "muted"
+
+[docker_context]
+format = "[docker $context]($style) "
+style = "muted"
+
+# Samo preko SSH-a (ili kao root)
+[username]
+format = "[$user]($style)"
+style_user = "light"
+style_root = "underline light"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname]($style) "
+style = "light"
+
+[time]
+disabled = false
+format = "[$time]($style)"
+time_format = "%H:%M"
+style = "muted"
