@@ -136,6 +136,7 @@ appPackagesYay=(
 	codewhale-bin
 	mailspring-bin
 	claude-code
+	beekeeper-studio-bin
 );
 flatpakPackages=(
   com.viber.Viber
