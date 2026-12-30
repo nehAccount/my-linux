@@ -117,8 +117,8 @@ appPackages=(
 	timeshift
 	libreoffice-fresh
 	nextcloud-client
-	thunderbird
-	systray-x-common
+	#thunderbird
+	#systray-x-common
 	gimp
 	gnome-boxes
 	docker
