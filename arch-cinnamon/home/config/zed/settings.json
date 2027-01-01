@@ -7,19 +7,41 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "git": {
+    "auto_fetch": {
+      "enabled": false
+    },
+    "date_format": "locale"
+  },
+  "proxy": "",
+  "disable_ai": true,
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "buffer_font_family": ".ZedMono",
+  "buffer_font_weight": 400.0,
   "ui_font_weight": 500.0,
-  "agent_buffer_font_size": 16.0,
-  "agent_ui_font_size": 17.0,
-  "ui_font_family": "SF Pro Rounded",
+  "agent_buffer_font_size": 18.0,
+  "agent_ui_font_size": 19.0,
+  "ui_font_family": "SF Pro Text",
   "autosave": {
     "after_delay": {
-      "milliseconds": 1000
-    }
+      "milliseconds": 1000,
+    },
   },
   "icon_theme": {
     "mode": "system",
-    "light": "Zed (Default)",
-    "dark": "Zed (Default)",
+    "light": "Colored Zed Icons Theme Light",
+    "dark": "Colored Zed Icons Theme Dark",
   },
   "telemetry": {
     "diagnostics": false,
@@ -29,11 +51,25 @@
     "trust_all_worktrees": true,
   },
   "base_keymap": "JetBrains",
-  "ui_font_size": 18.0,
-  "buffer_font_size": 16,
+  "sticky_scroll": { "enabled": true },
+  "auto_install_extensions": { "angular": true },
+  "formatter": "language_server",
+  "languages": {
+    "PHP": {
+      "language_servers": [
+        "intelephense",
+        "!phpactor",
+        "!phptools",
+        "!phpantom",
+        "...",
+      ],
+    },
+  },
+  "ui_font_size": 20.0,
+  "buffer_font_size": 18.0,
   "theme": {
     "mode": "system",
-    "light": "One Light",
-    "dark": "One Dark",
+    "light": "Pywal Light",
+    "dark": "Pywal",
   },
 }
